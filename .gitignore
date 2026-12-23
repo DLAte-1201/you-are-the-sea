@@ -1,0 +1,8 @@
+node_modules/
+page/dist/
+train/runs/
+__pycache__/
+*.pyc
+.venv/
+.env*
+MUJOCO_LOG.TXT

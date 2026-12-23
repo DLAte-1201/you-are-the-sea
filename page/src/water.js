@@ -1,0 +1,8 @@
+// The player's body: water along the bottom of the screen. Drawn by the start page before the 3D scene is there, and by the game after that.
+export const water = { ph: 0, lean: 0, lv: 0 };
+export function wave(g2, W, H, d, few, dt, slope, energy, wind, push, ball) {
+  const o = water, sx = few ? 13 : 8, h = Math.min(H * .17, 150); g2.setTransform(d, 0, 0, d, 0, 0); g2.clearRect(0, 0, W, H); o.ph += dt * (1.1 + energy * 1.2 + wind); o.lv += ((slope / .16 - o.lean) * 40 - o.lv * 5) * dt; o.lean += o.lv * dt;
+  const ph = o.ph, A = 5 + energy * 15 + wind * 5, y = (x, k) => H - h * .74 + k * 13 - o.lean * (x / W - .5) * h * .80 + A * (Math.sin(x * .011 + ph + k * 2) * .6 + Math.sin(x * .023 - ph * 1.3 + k) * .3 + Math.sin(x * .047 + ph * 2.1) * .10 * (1 + wind * 2));
+  for (let k = 0; k < 3; k++) { g2.beginPath(); g2.moveTo(0, H); for (let x = 0; x <= W + sx; x += sx) g2.lineTo(x, y(x, k)); g2.lineTo(W + sx, H); g2.closePath(); const L = g2.createLinearGradient(0, H - h, 0, H); L.addColorStop(0, ['rgba(34,104,104,.50)', 'rgba(14,74,82,.62)', 'rgba(6,44,56,.80)'][k]); L.addColorStop(1, 'rgba(3,22,32,.94)'); g2.fillStyle = L; g2.fill(); g2.beginPath(); for (let x = 0; x <= W + sx; x += sx) g2.lineTo(x, y(x, k)); g2.strokeStyle = `rgba(255,232,200,${[.75, .28, .14][k]})`; g2.lineWidth = [2.2, 1.4, 1][k]; g2.stroke(); }
+  if (ball) { const hx = W / 2 + push * W * .25, Y = y(hx, 0); g2.beginPath(); g2.arc(hx, Y, 13 + Math.abs(push) * 7, 0, 7); g2.fillStyle = 'rgba(255,236,206,.92)'; g2.fill(); g2.beginPath(); g2.arc(hx, Y, 24 + Math.abs(push) * 14, 0, 7); g2.strokeStyle = 'rgba(255,236,206,.45)'; g2.lineWidth = 2; g2.stroke(); }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "you-are-the-sea",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser toy about robust control: you are the sea, a robot that learned to balance carries the soup.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node page/build.mjs",
+    "test": "node tests/parity.mjs && node tests/wave_link.mjs"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "4.2.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
