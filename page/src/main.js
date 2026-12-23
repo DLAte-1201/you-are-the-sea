@@ -70,7 +70,7 @@ function draw(dt) {
   const port = W / H < .8, near = clamp(1 - (LEN - q[0]) / 1.9, 0, 1), e = near * near * (3 - 2 * near); const x = st.cx;
   const S = room.ship; place(q);
   cam.fov = port ? 40 : 31; v1.set(x + 2.16 - e * .06, -.62 - e * .06, 1.20 + e * .06 + (port ? .06 : 0)); v2.set(x + e * .06, (port ? 0 : .05) + e * (port ? .27 : .15), port ? .41 : .425); qh.copy(I).slerp(qs, .45); S.localToWorld(v1); S.localToWorld(v2); cam.position.copy(v1); cam.up.set(0, 0, 1).applyQuaternion(qh); cam.lookAt(v2); cam.updateProjectionMatrix();
-  bot.pose(q, sim, dt, st.mood); room.update(dt, sim, { energy: st.energy, near: st.mode == 'served' || near > .3 }, 0); S.updateMatrixWorld(); blobs(q);
+  bot.pose(q, sim, dt, st.mood); room.update(dt, sim, { energy: st.energy, near: st.mode == 'served' || near > .3 }, 0); room.mess.show(true); S.updateMatrixWorld(); blobs(q);
   if (!st.dry) shot(); water(dt); hear(dt, sim);
   const p = Math.round((1 - spilled()) * 100); if ($('soup').textContent != p + '%') $('soup').textContent = p + '%';
 }
@@ -114,7 +114,7 @@ function prepare(t, ms = 3) { // true when the replay may begin
 function rewind() { const J = ag.job; ag.tape = J.tape; st.snd?.open(); for (const l of ag.lanes) l.start(J.z); ag.i = J.i0; ag.sub = 0; ag.acc = 0; ag.A = ag.B = [J.z.k[7], J.z.k[10]]; }
 function enter() { Object.assign(ag, { on: true, want: false, seen: true, fresh: false, tm: 0, close: 0, wipe: 1, bye: false, live: { sp: bot.sp, tm: bot.tm, nb: bot.nb } }); rewind(); st.held = false; st.hand = 0; st.push = 0; card('', ''); room.mess.show(false); document.body.classList.add('again'); $('agt').textContent = ag.friend ? 'A friend made this wave' : 'Same wave again'; size(); }
 function leave() { ag.bye = true; ag.close = 1; }
-function out() { ag.on = false; ag.friend = false; Object.assign(bot, ag.live); for (const l of ag.lanes) l.mess.show(false); room.mess.dm.visible = room.mess.sm.visible = true; document.body.classList.remove('again'); $('send').hidden = true; R.setScissorTest(false); size(); restart(0); room.clear(); st.mode = 'cross'; st.tm = 0; st.n++; st.wipeTo = 0; st.wipe = 1; st.cx = 0; st.wall = 0; st.push = 0; st.snd?.open(); }
+function out() { ag.on = false; ag.friend = false; Object.assign(bot, ag.live); for (const l of ag.lanes) l.mess.show(false); document.body.classList.remove('again'); $('send').hidden = true; R.setScissorTest(false); size(); restart(0); room.clear(); st.mode = 'cross'; st.tm = 0; st.n++; st.wipeTo = 0; st.wipe = 1; st.cx = 0; st.wall = 0; st.push = 0; st.snd?.open(); }
 function replay(dt) {
   ag.tm += dt; st.t += dt; const L = ag.lanes, T0 = ag.tape, J = ag.job; ag.wipe = clamp(ag.wipe + (ag.close ? 1 : -1) * dt * 2.6, 0, 1); if (ag.close && ag.wipe > .995) { if (ag.bye) return out(); ag.close = 0; rewind(); }
   ag.acc = Math.min(ag.acc + (ag.wipe > .6 && !ag.close ? 0 : dt), .1); while (ag.acc >= C.dt) { // hold still until the picture is open
